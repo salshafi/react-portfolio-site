@@ -7,16 +7,16 @@ import { projects } from '../src/projectsData';
 
 const strengths = [
   {
-    title: 'Full-Stack Development',
-    text: 'React and JavaScript front ends; Python/FastAPI and C#/ASP.NET Core back ends, backed by SQL databases',
+    title: 'Python & Backend',
+    text: 'REST APIs in Python/FastAPI and C#/ASP.NET Core with SQL databases, validation and automated tests. Java with JDBC and thread pools.',
   },
   {
-    title: 'Backend & APIs',
-    text: 'REST APIs with validation and automated tests in Python/FastAPI and C#/ASP.NET Core, plus Java with JDBC and thread pools.',
+    title: 'Linux & Automation',
+    text: 'Bash scripting, cron, grep, sed, awk and find on Ubuntu, plus a scheduled ETL pipeline.',
   },
   {
-    title: 'Quality & Tooling',
-    text: 'Automated tests with pytest, GitHub Actions CI, Git workflow and Linux scripting.',
+    title: 'AI & Data',
+    text: 'A Gemini-powered assistant endpoint, pandas and scikit-learn regression models from COMP237, and pytest with GitHub Actions CI.',
   },
 ];
 
@@ -36,8 +36,7 @@ export default function Home() {
           </h2>
           <p className="hero-role">Software Engineering Technology (AI) student at Centennial College</p>
           <p className="hero-lead">
-               I build reliable, well-tested backend and full-stack software, with a growing interest in AI. 
-               This site shows my projects, background and how to reach me.
+             Software engineering co-op student building Python and Linux tools, REST APIs and data pipelines, with hands-on work in LLM integration and machine learning through my coursework. I write tests, use Git, and document my projects so others can run them.
           </p>
           <div className="btn-row">
             <Link to="/project" className="btn btn-primary">View projects</Link>

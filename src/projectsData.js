@@ -15,17 +15,34 @@ export const projects = [
     featured: true,
   },
   {
+    id: 'weather-etl-pipeline',
+    title: 'Weather ETL Pipeline',
+    image: '/project-weather-etl.png',
+    summary:
+      'A Python pipeline that pulls hourly Ottawa temperature forecasts from the Open-Meteo API, transforms them and loads them into SQLite. A composite primary key keeps re-runs from creating duplicate rows.',
+    tech: ['Python', 'Open-Meteo API', 'SQLite', 'ETL'],
+    repo: 'https://github.com/salshafi/weather-etl-pipeline',
+    featured: true,
+  },
+  {
+    id: 'linux-cli-toolkit',
+    title: 'Linux CLI Toolkit',
+    image: '/project-linux-toolkit.png',
+    summary:
+      'Hands-on Linux command-line practice from my COMP301 course, with real terminal output from an Ubuntu VM: XAMPP (Apache and PHP) setup, grep, sed, find and awk on sample data, and a cron job.',
+    tech: ['Bash', 'grep', 'sed', 'awk', 'cron', 'XAMPP'],
+    repo: 'https://github.com/salshafi/linux-cli-toolkit',
+    featured: true,
+  },
+  {
     id: 'java-transaction-engine',
     title: 'Java Transaction Engine',
     image: "/project-java-engine.png",
     summary:
       'A transaction-processing engine in Java that stores transactions in SQLite through JDBC and processes them concurrently with an ExecutorService thread pool.',
-    tech: ['Java', 'JDBC', 'SQLite'],
+    tech: ['Java', 'JDBC', 'SQLite', 'OOP'],
     repo: 'https://github.com/salshafi/java-transaction-engine',
-    featured: true,
   },
-  
-  
   {
     id: 'gradetracker',
     title: 'GradeTrackerApi',
@@ -33,7 +50,7 @@ export const projects = [
     summary:
       'A C# ASP.NET Core Web API for tracking grades, using Entity Framework Core with SQLite, plus a JavaScript front end that lists and adds grades.',
     tech: ['C#', 'ASP.NET Core', 'Entity Framework Core', 'SQLite'],
-    note: 'Code is in a private repository and available on request.',
+    repo: 'https://github.com/salshafi/GradeTrackerApi',
   },
   {
     id: 'portfolio',
@@ -43,6 +60,5 @@ export const projects = [
       "The site you're viewing, built with React, Vite and React Router and deployed on Netlify. It has a contact form handled by Netlify Forms and an AI chat assistant that answers questions about my projects through a serverless function.",
     tech: ['React', 'Vite', 'React Router', 'Netlify'],
     repo: 'https://github.com/salshafi/react-portfolio-site',
-    featured: true,
   },
 ];
