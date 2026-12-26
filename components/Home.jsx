@@ -3,7 +3,8 @@
 // clear next steps for a recruiter (projects, resume, contact).
 
 import { Link } from 'react-router-dom';
-import { projects } from '../src/projectsData';
+import { safeHref } from '../src/api';
+import { useProjects } from '../src/useProjects';
 
 const strengths = [
   {
@@ -21,6 +22,7 @@ const strengths = [
 ];
 
 export default function Home() {
+  const { projects } = useProjects();
   const featured = projects.filter((p) => p.featured);
 
   return (
@@ -73,16 +75,18 @@ export default function Home() {
               <ul className="chips">
                 {p.tech.map((t) => <li key={t}>{t}</li>)}
               </ul>
-              {p.repo && (
-                <a href={p.repo} target="_blank" rel="noopener noreferrer" className="text-link">
-                  View on GitHub →
-                </a>
-              )}
-              {p.demo && (
-                <a href={p.demo} target="_blank" rel="noopener noreferrer" className="text-link">
-                  Live demo →
-                </a>
-              )}
+              <div className="link-row">
+                {safeHref(p.live) && (
+                  <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-link">
+                    Live demo →
+                  </a>
+                )}
+                {safeHref(p.repo) && (
+                  <a href={p.repo} target="_blank" rel="noopener noreferrer" className="text-link">
+                    GitHub →
+                  </a>
+                )}
+              </div>
             </article>
           ))}
         </div>

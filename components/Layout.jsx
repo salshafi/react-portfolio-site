@@ -4,6 +4,7 @@
 
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { useAuth } from '../src/auth/useAuth';
 import '../src/App.css';
 
 // Nav items kept in an array so adding a page is a one-line change
@@ -13,11 +14,14 @@ const navItems = [
   { path: '/education', label: 'Education' },
   { path: '/services', label: 'Services' },
   { path: '/project', label: 'Projects' },
+  { path: '/skills', label: 'Skills' },
+  { path: '/systems', label: 'Systems' },
   { path: '/contact', label: 'Contact' },
 ];
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
+  const { user, isAdmin, signOut } = useAuth();
 
   return (
     <header className="site-header">
@@ -53,6 +57,20 @@ export default function Layout() {
               {item.label}
             </NavLink>
           ))}
+          {isAdmin && (
+            <NavLink to="/admin" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')} onClick={() => setOpen(false)}>
+              Admin
+            </NavLink>
+          )}
+          {user ? (
+            <button type="button" className="nav-link nav-button" onClick={() => { signOut(); setOpen(false); }}>
+              Sign out
+            </button>
+          ) : (
+            <NavLink to="/signin" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')} onClick={() => setOpen(false)}>
+              Sign in
+            </NavLink>
+          )}
         </nav>
       </div>
     </header>

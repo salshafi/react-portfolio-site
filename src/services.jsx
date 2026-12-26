@@ -26,7 +26,7 @@ const stack = [
   ['Auth & security', ['JWT', 'bcrypt', 'Role-based access control', 'Secrets in environment variables']],
   ['Databases', ['MongoDB Atlas', 'Mongoose', 'SQLite', 'SQLAlchemy', 'Entity Framework Core']],
   ['Data & AI', ['pandas', 'NumPy', 'scikit-learn']],
-  ['Tools', ['Git & GitHub', 'GitHub Actions', 'pytest', 'REST Client', 'Linux/Bash', 'Netlify', 'Render']],
+  ['Tools', ['Git & GitHub', 'GitHub Actions', 'pytest', 'Vitest', 'Cypress', 'REST Client', 'Linux/Bash', 'Netlify', 'Render']],
   ['Currently learning', ['Docker', 'AI/ML fundamentals']],
 ];
 

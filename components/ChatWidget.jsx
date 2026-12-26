@@ -3,6 +3,7 @@
 // the API key, so no secret is ever in the browser code.
 
 import { useEffect, useRef, useState } from 'react';
+import { REASONS, localAnswer } from '../src/chatFallback';
 
 const ENDPOINT = '/.netlify/functions/chat';
 
@@ -41,25 +42,31 @@ export default function ChatWidget() {
 
     try {
       // Skip the local greeting; the API expects the chat to start with the user
-      const history = next.filter((m) => m !== greeting);
+      const history = next.filter((m) => m !== greeting && !m.error);
       const res = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: history }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Request failed');
+      let data = {};
+      try {
+        data = await res.json();
+      } catch {
+        // A non-JSON reply usually means the function is not deployed here
+        // (for example when running only `npm run dev` on a laptop).
+      }
+      if (!res.ok || !data.reply) {
+        const err = new Error(data.error || 'Request failed');
+        err.code = data.code || 'upstream';
+        throw err;
+      }
       setMessages([...next, { role: 'assistant', content: data.reply }]);
     } catch (err) {
+      // Say what happened, then still answer from the site's own project data
+      const reason = REASONS[err && err.code] || REASONS.upstream;
       setMessages([
         ...next,
-        {
-          role: 'assistant',
-          content:
-            (err && err.message) ||
-            'Sorry, the assistant is unavailable. Please email salshafi44@gmail.com.',
-          error: true,
-        },
+        { role: 'assistant', content: `${reason}\n\n${localAnswer(question)}`, error: true },
       ]);
     } finally {
       setBusy(false);
