@@ -126,3 +126,11 @@ test('a token signed with another secret is rejected', async () => {
   const forged = (await import('jsonwebtoken')).default.sign({ sub: '1', role: 'admin', name: 'x' }, 'y'.repeat(40));
   assert.equal((await call('POST', '/projects', { token: forged, body: project })).status, 401);
 });
+
+test('errorCode gives short safe reason codes', async () => {
+  const { errorCode } = await import('../netlify/functions/lib/router.mjs');
+  assert.equal(errorCode(Object.assign(new Error('bad auth : Authentication failed.'), { name: 'MongoServerError' })), 'db_auth');
+  assert.equal(errorCode(Object.assign(new Error('x'), { name: 'MongoServerSelectionError' })), 'db_unreachable');
+  assert.equal(errorCode(new Error('Invalid scheme, expected connection string to start with mongodb')), 'db_config');
+  assert.equal(errorCode(new Error('boom')), 'server_error');
+});

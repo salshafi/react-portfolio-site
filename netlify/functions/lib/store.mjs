@@ -14,6 +14,10 @@ function getDb() {
   if (!clientPromise) {
     // Reused across invocations while the function instance stays warm
     clientPromise = new MongoClient(uri, { serverSelectionTimeoutMS: 8000 }).connect();
+    // If the first attempt fails, try again on the next request
+    clientPromise.catch(() => {
+      clientPromise = undefined;
+    });
   }
   return clientPromise.then((c) => c.db(process.env.MONGODB_DB || 'portfolio_site'));
 }

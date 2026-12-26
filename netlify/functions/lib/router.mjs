@@ -25,6 +25,18 @@ const json = (body, status = 200) =>
 
 const publicUser = (u) => ({ id: u._id, name: u.name, email: u.email, role: u.role });
 
+// Short, safe reason codes for unexpected failures. They never include
+// connection strings, passwords or stack traces.
+export function errorCode(err) {
+  const text = `${err?.name || ''} ${err?.codeName || ''} ${err?.message || ''}`;
+  if (/AuthenticationFailed|bad auth|Authentication failed/i.test(text)) return 'db_auth';
+  if (/MongoParseError|Invalid scheme|Invalid connection string|URI/i.test(text)) return 'db_config';
+  if (/ServerSelection|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|timed out/i.test(text)) return 'db_unreachable';
+  if (/not authorized|Unauthorized|requires authentication/i.test(text)) return 'db_permission';
+  if (/MongoServerError|MongoNetworkError|Mongo/i.test(text)) return 'db_error';
+  return 'server_error';
+}
+
 export function createApi({ store, secret, prefix = '/.netlify/functions/api' }) {
   if (!secret || secret.length < 32) throw new Error('JWT_SECRET must be at least 32 characters');
 
@@ -190,8 +202,9 @@ export function createApi({ store, secret, prefix = '/.netlify/functions/api' })
       return json({ error: 'Not found' }, 404);
     } catch (err) {
       if (err.status) return json({ error: err.message }, err.status);
-      console.error('API error', method, path, err);
-      return json({ error: 'Something went wrong. Please try again.' }, 500);
+      const code = errorCode(err);
+      console.error('API error', code, method, path, err?.name, err?.codeName || '', err?.message);
+      return json({ error: `Something went wrong. Please try again. (${code})`, code }, 500);
     }
   };
 }
