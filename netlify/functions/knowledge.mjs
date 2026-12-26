@@ -14,14 +14,16 @@ PROJECTS
 - Job Application Tracker API: a FastAPI backend that tracks job applications in a relational SQL database. Uses SQLAlchemy and Pydantic validation, has an automated pytest suite, and runs continuous integration with GitHub Actions. Tech: Python, FastAPI, SQLAlchemy, SQLite, pytest. Code: https://github.com/salshafi/job-tracker-api
 - Java Transaction Engine: a transaction-processing engine in Java that stores transactions in SQLite through JDBC and processes them concurrently with an ExecutorService thread pool. Code: https://github.com/salshafi/java-transaction-engine
 - GradeTrackerApi: a C# ASP.NET Core Web API for tracking grades, using Entity Framework Core with SQLite, plus a JavaScript front end that lists and adds grades. The code is in a private repository and available on request.
+- Full-Stack MERN App with JWT Auth (COMP229 course project): a React (Vite) front end and an Express and Mongoose REST API on MongoDB Atlas. Passwords are hashed with bcrypt and sign-in returns a JWT. Middleware gives admins create, edit and delete rights while regular users can only view; signup cannot set a role, and the admin account is seeded from environment variables. The API is deployed on Render (free plan, so the first request after a pause can be slow) and the front end on Netlify. It was tested by hand with REST Client and curl. Code: https://github.com/salshafi/comp229-assignment3-portfoli Live demo: https://comp229-a3-portfoli.netlify.app
 - This portfolio site: built with React, Vite and React Router, deployed on Netlify, with a Netlify Forms contact form and this chat assistant. Code: https://github.com/salshafi/react-portfolio-site
 
 SKILLS
 - Languages: Python, Java, C#, JavaScript, SQL.
-- Backend: FastAPI, SQLAlchemy, Pydantic, ASP.NET Core, Entity Framework Core, JDBC, REST APIs, SQLite.
-- Web: React, HTML/CSS.
-- Tools: Git and GitHub, GitHub Actions, pytest, Linux/Bash, Netlify.
-- Currently learning: Node.js, Express, MongoDB, Docker.
+- Backend: FastAPI, SQLAlchemy, Pydantic, ASP.NET Core, Entity Framework Core, JDBC, Node.js, Express, Mongoose, REST APIs, SQLite, MongoDB.
+- Authentication and security: JWT, bcrypt password hashing, role-based access control (admin and user), secrets kept in environment variables.
+- Web: React (forms, context state, React Router), HTML/CSS.
+- Tools: Git and GitHub, GitHub Actions, pytest, REST Client, Linux/Bash, Netlify, Render, MongoDB Atlas.
+- Currently learning: Docker and AI/ML fundamentals.
 - Linux experience: Bash automation scripts, cron scheduling, and text processing with grep, sed and awk.
 
 COURSEWORK

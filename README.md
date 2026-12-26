@@ -41,8 +41,12 @@ MainRouter.jsx  Route definitions
 
 ## Roadmap
 
-- Learn Node/Express and MongoDB to build a back end with user login
+- Add Docker and CI for the Node projects
 - Resume page with versions by field
+
+## Related project
+
+A full-stack MERN app with JWT authentication and admin and user roles: [code](https://github.com/salshafi/comp229-assignment3-portfoli) · [live demo](https://comp229-a3-portfoli.netlify.app)
 
 ## Contact
 

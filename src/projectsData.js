@@ -15,6 +15,18 @@ export const projects = [
     featured: true,
   },
   {
+    id: 'mern-auth-portfolio',
+    title: 'Full-Stack MERN App with JWT Auth',
+    image: '/project-mern-auth.png',
+    summary:
+      'A React (Vite) front end and an Express and Mongoose REST API on MongoDB Atlas. Sign-in uses bcrypt-hashed passwords and JWTs, and middleware lets admins create, edit and delete records while regular users can only view them. Signup cannot set a role and secrets stay out of Git. The API runs on Render and the front end on Netlify.',
+    tech: ['JavaScript', 'React', 'Node.js', 'Express', 'MongoDB Atlas', 'Mongoose', 'JWT', 'bcrypt', 'Render', 'Netlify'],
+    note: 'COMP229 course project. The API is on a free plan, so the first request after a pause can take about a minute.',
+    repo: 'https://github.com/salshafi/comp229-assignment3-portfoli',
+    demo: 'https://comp229-a3-portfoli.netlify.app',
+    featured: true,
+  },
+  {
     id: 'weather-etl-pipeline',
     title: 'Weather ETL Pipeline',
     image: '/project-weather-etl.png',
@@ -32,7 +44,6 @@ export const projects = [
       'Hands-on Linux command-line practice from my COMP301 course, with real terminal output from an Ubuntu VM: XAMPP (Apache and PHP) setup, grep, sed, find and awk on sample data, and a cron job.',
     tech: ['Bash', 'grep', 'sed', 'awk', 'cron', 'XAMPP'],
     repo: 'https://github.com/salshafi/linux-cli-toolkit',
-    featured: true,
   },
   {
     id: 'java-transaction-engine',

@@ -29,7 +29,7 @@ export default function About() {
 
         <div className="about-main">
           <p>
-            Hi, I'm Salman Shafi. I'm a Software Engineering Technology (AI) student at Centennial College (online), based in Ottawa. I enjoy building backend and full-stack applications: REST APIs in Python and C#, a multithreaded Java app with JDBC, and React front ends, all with automated tests where I can. I'm also learning more about AI and machine learning through my coursework. 
+            Hi, I'm Salman Shafi. I'm a Software Engineering Technology (AI) student at Centennial College (online), based in Ottawa. I enjoy building backend and full-stack applications: REST APIs in Python, C# and Node/Express, a full-stack React app with JWT authentication and admin and user roles, and a multithreaded Java app with JDBC, all with automated tests where I can. I'm also learning more about AI and machine learning through my coursework. 
             I'm looking for a 4-month co-op from January to April 2027, remote or in Ottawa.
           </p>
           <p>

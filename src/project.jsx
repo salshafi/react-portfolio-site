@@ -29,6 +29,11 @@ export default function Project() {
                 View on GitHub →
               </a>
             )}
+            {p.demo && (
+              <a href={p.demo} target="_blank" rel="noopener noreferrer" className="text-link">
+                Live demo →
+              </a>
+            )}
           </article>
         ))}
       </div>

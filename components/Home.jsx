@@ -8,7 +8,7 @@ import { projects } from '../src/projectsData';
 const strengths = [
   {
     title: 'Python & Backend',
-    text: 'REST APIs in Python/FastAPI and C#/ASP.NET Core with SQL databases, validation and automated tests. Java with JDBC and thread pools.',
+    text: 'REST APIs in Python/FastAPI, C#/ASP.NET Core and Node/Express with SQL and MongoDB databases, JWT authentication with admin and user roles, validation and automated tests. Java with JDBC and thread pools.',
   },
   {
     title: 'Linux & Automation',
@@ -36,7 +36,7 @@ export default function Home() {
           </h2>
           <p className="hero-role">Software Engineering Technology (AI) student at Centennial College</p>
           <p className="hero-lead">
-             Software engineering co-op student building Python and Linux tools, REST APIs and data pipelines, with hands-on work in LLM integration and machine learning through my coursework. I write tests, use Git, and document my projects so others can run them.
+             Software engineering co-op student building Python and Linux tools, REST APIs, full-stack web apps with JWT authentication and data pipelines, with hands-on work in LLM integration and machine learning through my coursework. I write tests, use Git, and document my projects so others can run them.
           </p>
           <div className="btn-row">
             <Link to="/project" className="btn btn-primary">View projects</Link>
@@ -76,6 +76,11 @@ export default function Home() {
               {p.repo && (
                 <a href={p.repo} target="_blank" rel="noopener noreferrer" className="text-link">
                   View on GitHub →
+                </a>
+              )}
+              {p.demo && (
+                <a href={p.demo} target="_blank" rel="noopener noreferrer" className="text-link">
+                  Live demo →
                 </a>
               )}
             </article>
