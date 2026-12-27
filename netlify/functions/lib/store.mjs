@@ -8,6 +8,24 @@ import { MongoClient, ObjectId } from 'mongodb';
 // ---------- MongoDB (production) ----------
 let clientPromise;
 
+// Safe description of a connection string for the function log: it shows the
+// username, host and password LENGTH, plus common copy-paste mistakes, but
+// never the password itself.
+export function describeUri(uri = '') {
+  const m = String(uri).match(/^(mongodb(?:\+srv)?):\/\/([^:@/]*):([^@]*)@([^/?]*)/);
+  return {
+    scheme: m ? m[1] : 'unrecognised',
+    user: m ? m[2] : null,
+    host: m ? m[4] : null,
+    passwordLength: m ? m[3].length : null,
+    passwordNeedsEncoding: m ? /[^A-Za-z0-9\-_.~%]/.test(m[3]) : null,
+    hasWhitespace: /\s/.test(String(uri)),
+    hasAngleBrackets: /[<>]/.test(String(uri)),
+    hasParentheses: /[()]/.test(String(uri)),
+    totalLength: String(uri).length,
+  };
+}
+
 function getDb() {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error('MONGODB_URI is not set');
@@ -15,7 +33,8 @@ function getDb() {
     // Reused across invocations while the function instance stays warm
     clientPromise = new MongoClient(uri, { serverSelectionTimeoutMS: 8000 }).connect();
     // If the first attempt fails, try again on the next request
-    clientPromise.catch(() => {
+    clientPromise.catch((err) => {
+      console.error('DB connect failed', err?.name, JSON.stringify(describeUri(uri)));
       clientPromise = undefined;
     });
   }

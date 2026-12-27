@@ -134,3 +134,16 @@ test('errorCode gives short safe reason codes', async () => {
   assert.equal(errorCode(new Error('Invalid scheme, expected connection string to start with mongodb')), 'db_config');
   assert.equal(errorCode(new Error('boom')), 'server_error');
 });
+
+test('describeUri reports safe facts and never the password', async () => {
+  const { describeUri } = await import('../netlify/functions/lib/store.mjs');
+  const d = describeUri('mongodb+srv://portfolio_app:Secret123@cluster0.example.mongodb.net/?retryWrites=true');
+  assert.equal(d.user, 'portfolio_app');
+  assert.equal(d.host, 'cluster0.example.mongodb.net');
+  assert.equal(d.passwordLength, 9);
+  assert.equal(d.hasWhitespace, false);
+  assert.ok(!JSON.stringify(d).includes('Secret123'));
+  const bad = describeUri('mongodb+srv://u:(pw)@h.net/ ');
+  assert.equal(bad.hasParentheses, true);
+  assert.equal(bad.hasWhitespace, true);
+});
