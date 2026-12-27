@@ -9,6 +9,7 @@
 //
 // 401 = who are you?   403 = I know who you are, but you may not do this.
 
+import { systems } from '../../../src/systemsData.js';
 import {
   checkPassword, cleanText, hashPassword, isEmail, makeLimiter,
   readToken, signToken, validateProject,
@@ -16,6 +17,24 @@ import {
 
 const MAX_BODY = 20_000; // bytes
 const authLimited = makeLimiter(10, 15 * 60_000);
+const pingLimited = makeLimiter(40, 60_000);
+const PING_URLS = new Set(systems.map((s) => s.url));
+
+// Is a deployed app answering? Any reply below 500 counts; a sleeping free
+// server usually answers 503 from its host until it has woken up.
+export async function checkServer(url, fetchImpl = fetch, timeoutMs = 9000) {
+  if (!PING_URLS.has(url)) return null; // only the listed apps, never arbitrary URLs
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetchImpl(url, { method: 'GET', redirect: 'follow', signal: ctrl.signal });
+    return res.status < 500;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -37,7 +56,7 @@ export function errorCode(err) {
   return 'server_error';
 }
 
-export function createApi({ store, secret, prefix = '/.netlify/functions/api' }) {
+export function createApi({ store, secret, prefix = '/.netlify/functions/api', fetchImpl = fetch }) {
   if (!secret || secret.length < 32) throw new Error('JWT_SECRET must be at least 32 characters');
 
   async function body(req) {
@@ -66,6 +85,14 @@ export function createApi({ store, secret, prefix = '/.netlify/functions/api' })
 
     try {
       if (path === '/health') return json({ ok: true });
+
+      // Server-side status check for the Systems page (listed apps only).
+      if (path === '/ping' && method === 'GET') {
+        if (pingLimited(`ping:${ip}`)) return json({ error: 'Too many checks. Try again in a minute.' }, 429);
+        const online = await checkServer(url.searchParams.get('url') || '', fetchImpl);
+        if (online === null) return json({ error: 'Unknown system.' }, 400);
+        return json({ online });
+      }
 
       // ---------- auth ----------
       if (path === '/auth/signup' && method === 'POST') {

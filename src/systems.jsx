@@ -5,19 +5,16 @@
 // each time someone opens this page.
 
 import { useState } from 'react';
+import { API } from './api.js';
+import { systems } from './systemsData.js';
 
-const systems = [
-  { name: 'FindIt (web)', kind: 'React on Netlify', url: 'https://findit-group10.netlify.app' },
-  { name: 'FindIt (API)', kind: 'Express on Render', url: 'https://findit-api-group10.onrender.com/api/health' },
-  { name: 'Welcome Compass', kind: 'React + Express on Render', url: 'https://welcome-compass.onrender.com' },
-  { name: 'Portfolio App (web)', kind: 'React on Netlify', url: 'https://comp229-a3-portfoli.netlify.app' },
-  { name: 'Portfolio App (API)', kind: 'Express on Render', url: 'https://comp229-assignment3-portfoli.onrender.com' },
-  { name: 'GradeTracker (web)', kind: 'JavaScript on Netlify', url: 'https://salshafi-gradetracker.netlify.app' },
-  { name: 'GradeTracker (API)', kind: 'ASP.NET Core in Docker on Render', url: 'https://gradetrackerapi.onrender.com/api/grades' },
-];
 
-// no-cors: the browser cannot read the reply, but a reply at all means the
-// server answered. A timeout usually means a free server is still waking up.
+// First try straight from the browser with no-cors: the browser cannot read
+// the reply, but any reply means the server answered. Some servers send
+// "Cross-Origin-Resource-Policy: same-origin" (Express with helmet does by
+// default), which makes the browser refuse that request even though the
+// server is up. So if it fails, ask the portfolio's own server to check.
+// A timeout usually means a free server is still waking up.
 async function ping(url) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 70_000);
@@ -25,7 +22,13 @@ async function ping(url) {
     await fetch(url, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal });
     return 'online';
   } catch {
-    return 'down';
+    try {
+      const res = await fetch(`${API}/ping?url=${encodeURIComponent(url)}`, { cache: 'no-store', signal: ctrl.signal });
+      const data = await res.json();
+      return data.online ? 'online' : 'down';
+    } catch {
+      return 'down';
+    }
   } finally {
     clearTimeout(timer);
   }

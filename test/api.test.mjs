@@ -147,3 +147,28 @@ test('describeUri reports safe facts and never the password', async () => {
   assert.equal(bad.hasParentheses, true);
   assert.equal(bad.hasWhitespace, true);
 });
+
+test('ping only checks listed apps and reports online/offline', async () => {
+  const { systems } = await import('../src/systemsData.js');
+  const listed = systems[0].url;
+  const calls = [];
+  const store = memoryStore();
+  const mk = (impl) => createApi({ store, secret: SECRET, fetchImpl: async (u) => { calls.push(u); return impl(u); } });
+  const ask = (api, url) => api(new Request(`${BASE}/ping?url=${encodeURIComponent(url)}`, {
+    headers: { 'x-nf-client-connection-ip': String(Math.random()) },
+  }));
+
+  const up = mk(() => new Response('ok', { status: 200 }));
+  assert.deepEqual(await (await ask(up, listed)).json(), { online: true });
+
+  const waking = mk(() => new Response('waking', { status: 503 }));
+  assert.deepEqual(await (await ask(waking, listed)).json(), { online: false });
+
+  const down = mk(() => { throw new Error('boom'); });
+  assert.deepEqual(await (await ask(down, listed)).json(), { online: false });
+
+  const before = calls.length;
+  const res = await ask(up, 'http://169.254.169.254/latest/meta-data');
+  assert.equal(res.status, 400);
+  assert.equal(calls.length, before, 'an unlisted URL must never be fetched');
+});
