@@ -3,6 +3,7 @@
 // from COMP229). On Netlify the form is delivered through Netlify Forms.
 
 import { useState } from 'react';
+import Feedback from '../components/Feedback';
 
 const empty = { firstName: '', lastName: '', phone: '', email: '', message: '' };
 
@@ -148,6 +149,8 @@ export default function Contact() {
           </button>
         </form>
       </div>
+
+      <Feedback />
     </>
   );
 }

@@ -4,7 +4,7 @@
 const areas = [
   {
     title: 'Full-Stack Development',
-    text: 'Building end-to-end web applications: React front ends with C#/ASP.NET Core or Python/FastAPI back ends, backed by SQL databases.',
+    text: 'Building end-to-end web applications: React front ends with Node/Express, C#/ASP.NET Core or Python/FastAPI back ends, with JWT authentication and role-based access, backed by SQL or MongoDB databases.',
   },
   {
     title: 'Data Analysis & Engineering',
@@ -22,10 +22,12 @@ const areas = [
 
 const stack = [
   ['Languages', ['Python', 'Java', 'C#', 'JavaScript', 'SQL']],
-  ['Web', ['React', 'FastAPI', 'ASP.NET Core', 'HTML/CSS']],
+  ['Web', ['React', 'Node.js', 'Express', 'FastAPI', 'ASP.NET Core', 'HTML/CSS']],
+  ['Auth & security', ['JWT', 'bcrypt', 'Role-based access control', 'Secrets in environment variables']],
+  ['Databases', ['MongoDB Atlas', 'Mongoose', 'SQLite', 'SQLAlchemy', 'Entity Framework Core']],
   ['Data & AI', ['pandas', 'NumPy', 'scikit-learn']],
-  ['Tools', ['Git & GitHub', 'GitHub Actions', 'pytest', 'Linux/Bash', 'Netlify']],
-  ['Currently learning', ['Node.js', 'Express', 'MongoDB']],
+  ['Tools', ['Git & GitHub', 'GitHub Actions', 'pytest', 'Vitest', 'Cypress', 'REST Client', 'Linux/Bash', 'Netlify', 'Render']],
+  ['Currently learning', ['Docker', 'AI/ML fundamentals']],
 ];
 
 export default function Services() {

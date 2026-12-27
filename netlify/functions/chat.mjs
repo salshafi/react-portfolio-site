@@ -1,13 +1,17 @@
 // chat.mjs
-// Serverless function behind the portfolio chat box. The Anthropic API key
-// lives ONLY in Netlify's environment variables (GEMINI_API_KEY); the
-// browser never sees it. Endpoint: /.netlify/functions/chat
-// Provider: Google Gemini API (free tier). Optional env var GEMINI_MODEL
-// overrides the default model without changing any code.
+// Serverless function behind the portfolio chat box. The API key lives ONLY
+// in Netlify's environment variables (GEMINI_API_KEY); the browser never
+// sees it. Endpoint: /.netlify/functions/chat
+// Provider: Google Gemini API (free tier).
+//
+// Reliability: if the first model is retired, renamed or out of free quota,
+// the function tries the next one. Failures return a short `code` so the
+// chat box can show a useful message (and still answer from site data).
+// Optional env var GEMINI_MODEL is tried first, without any code change.
 
 import { KNOWLEDGE } from './knowledge.mjs';
 
-const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
 const MAX_MESSAGES = 10; // keep only the most recent turns
 const MAX_CHARS = 500; // per message
 const MAX_REQUESTS_PER_HOUR = 20; // best-effort limit per IP
@@ -36,6 +40,9 @@ function limited(ip) {
   return recent.length > MAX_REQUESTS_PER_HOUR;
 }
 
+// 404/400 = model name not available, 429/503 = quota or overload: try the next model
+const RETRY_NEXT = new Set([400, 404, 429, 500, 503]);
+
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -47,11 +54,11 @@ export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'Use POST.' }, 405);
 
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return json({ error: 'Chat is not configured yet.' }, 503);
+  if (!apiKey) return json({ error: 'Chat is not configured yet.', code: 'not_configured' }, 503);
 
   const ip = req.headers.get('x-nf-client-connection-ip') || 'unknown';
   if (limited(ip)) {
-    return json({ error: 'Too many messages. Please try again later or email Salman.' }, 429);
+    return json({ error: 'Too many messages. Please try again later or email Salman.', code: 'rate_limited' }, 429);
   }
 
   let body;
@@ -74,34 +81,43 @@ export default async (req) => {
   // The API requires the conversation to start with a user turn
   while (messages.length && messages[0].role !== 'user') messages.shift();
 
-  try {
-    const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM }] },
-          // Gemini calls the assistant role "model"
-          contents: messages.map((m) => ({
-            role: m.role === 'assistant' ? 'model' : 'user',
-            parts: [{ text: m.content }],
-          })),
-          generationConfig: { maxOutputTokens: 400, temperature: 0.3 },
-        }),
-      },
-    );
-    if (!res.ok) {
-      console.error('Gemini API error', res.status, await res.text());
-      return json({ error: 'The assistant is unavailable right now.' }, 502);
+  const models = [process.env.GEMINI_MODEL, ...FALLBACK_MODELS].filter(Boolean);
+  let lastStatus = 0;
+
+  for (const model of [...new Set(models)]) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: SYSTEM }] },
+            // Gemini calls the assistant role "model"
+            contents: messages.map((m) => ({
+              role: m.role === 'assistant' ? 'model' : 'user',
+              parts: [{ text: m.content }],
+            })),
+            generationConfig: { maxOutputTokens: 400, temperature: 0.3 },
+          }),
+        },
+      );
+      if (!res.ok) {
+        lastStatus = res.status;
+        // Log the cause in Netlify > Functions > chat > Logs (never sent to the browser)
+        console.error('Gemini API error', model, res.status, (await res.text()).slice(0, 300));
+        if (RETRY_NEXT.has(res.status)) continue;
+        break; // 401/403: the key itself is wrong, another model will not help
+      }
+      const data = await res.json();
+      const parts = data.candidates?.[0]?.content?.parts || [];
+      const reply = parts.map((p) => p.text || '').join('\n').trim();
+      return json({ reply: reply || "Sorry, I couldn't come up with an answer.", model });
+    } catch (err) {
+      console.error('Chat function failed', model, err);
     }
-    const data = await res.json();
-    const parts = data.candidates?.[0]?.content?.parts || [];
-    const reply = parts.map((p) => p.text || '').join('\n').trim();
-    return json({ reply: reply || "Sorry, I couldn't come up with an answer." });
-  } catch (err) {
-    console.error('Chat function failed', err);
-    return json({ error: 'The assistant is unavailable right now.' }, 502);
   }
+
+  const code = lastStatus === 401 || lastStatus === 403 ? 'bad_key' : lastStatus === 429 ? 'quota' : 'upstream';
+  return json({ error: 'The assistant is unavailable right now.', code }, 502);
 };
