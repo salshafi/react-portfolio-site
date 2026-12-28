@@ -13,7 +13,7 @@ export const projects = [
   {
     id: 'findit',
     title: 'FindIt: Campus Lost & Found',
-    thumb: 'FI',
+    image: '/project-findit.png',
     summary:
       'A full-stack MERN team app (COMP229) where students post lost and found items. JWT sign-in with user and admin roles; only the owner or an admin can edit or delete a listing. 134 front-end tests, 51 automated API checks, a Cypress end-to-end test, and a GitHub Actions pipeline that redeploys on merge.',
     note: 'Team project. My part: back end, database, API tests, deployment and CI/CD.',
@@ -28,7 +28,7 @@ export const projects = [
   {
     id: 'welcome-compass',
     title: 'Welcome Compass',
-    thumb: 'WC',
+    image: '/project-welcome.png',
     summary:
       'A mobile-first inclusive travel directory with search, category and feature filters, reviews with validation, an add-place form and a light/dark theme. The Express API has 6 automated tests and a GitHub Actions workflow. All 18 listings are fictional sample data.',
     tech: ['React', 'Express', 'MongoDB Atlas', 'node:test', 'GitHub Actions', 'Render'],
