@@ -16,7 +16,9 @@ export function useProjects() {
     request('/projects')
       .then((rows) => {
         if (!cancelled && Array.isArray(rows) && rows.length > 0) {
-          setProjects(rows);
+          // Database copies saved before a screenshot existed get the built-in one.
+          const shots = Object.fromEntries(builtIn.filter((b) => b.image).map((b) => [b.id, b.image]));
+          setProjects(rows.map((r) => (r.image ? r : { ...r, image: shots[r.id] || r.image })));
           setSource('database');
         }
       })
