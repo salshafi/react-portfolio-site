@@ -1,7 +1,7 @@
 // education.jsx
 // Education page: program, expected graduation, and relevant courses.
 
-const current = [
+const fall2026 = [
   'Web Application Development (React, Node.js, Express)',
   'Java Programming (OOP)',
   'Introduction to AI (search algorithms, intelligent agents)',
@@ -26,16 +26,16 @@ export default function Education() {
       <section className="card edu-card">
         <div>
           <h3>Ontario College Advanced Diploma, Software Engineering Technology (AI)</h3>
-          <p className="muted">Centennial College, Toronto, ON · Co-op stream</p>
+          <p className="muted">Centennial College, Toronto, ON</p>
         </div>
-        <span className="pill">Expected graduation: April 2028</span>
+        <span className="pill">Expected graduation: 2028</span>
       </section>
 
       <div className="grid grid-2">
         <section className="card">
-          <h4>Current semester</h4>
+          <h4>Fall 2026 courses</h4>
           <ul className="check-list">
-            {current.map((c) => <li key={c}>{c}</li>)}
+            {fall2026.map((c) => <li key={c}>{c}</li>)}
           </ul>
         </section>
         <section className="card">
