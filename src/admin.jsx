@@ -166,6 +166,10 @@ export default function Admin() {
             </div>
           </div>
           <div className="form-field">
+            <label htmlFor="p-image">Screenshot (site path like /project-findit.png, or an https link)</label>
+            <input id="p-image" name="image" value={form.image} onChange={change} />
+          </div>
+          <div className="form-field">
             <label htmlFor="p-note">Note (optional, e.g. your role)</label>
             <input id="p-note" name="note" value={form.note} onChange={change} />
           </div>
