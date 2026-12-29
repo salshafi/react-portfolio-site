@@ -1,4 +1,4 @@
-# Salman Shafi – Portfolio Website
+# Sal Shafi – Portfolio Website
 
 A multi-page personal portfolio built with React. It started as a COMP229 (Centennial College) assignment and now includes role-based sign-in, an admin-managed project list, visitor feedback, a live-systems page and an AI chat assistant, all on Netlify serverless functions.
 
