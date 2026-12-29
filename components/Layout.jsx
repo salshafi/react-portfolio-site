@@ -29,7 +29,7 @@ export default function Layout() {
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
           <span className="logo">SS</span>
           <span className="brand-text">
-            Salman Shafi <span className="brand-sub">Portfolio</span>
+            Sal Shafi <span className="brand-sub">Portfolio</span>
           </span>
         </Link>
 

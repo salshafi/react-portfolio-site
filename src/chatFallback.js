@@ -28,13 +28,13 @@ export function localAnswer(question, list = projects) {
     return `Here is what the Projects page says:\n${lines.join('\n')}\n\n${CONTACT}`;
   }
   if (/project|built|work|portfolio/.test(q)) {
-    return `Salman's projects include ${list.slice(0, 5).map((p) => p.title).join(', ')}. See the Projects page for links and live demos.`;
+    return `Sal's projects include ${list.slice(0, 5).map((p) => p.title).join(', ')}. See the Projects page for links and live demos.`;
   }
   if (/skill|stack|tech|language/.test(q)) {
     return 'Python, Java, C#, JavaScript and SQL; React, Node/Express, FastAPI and ASP.NET Core; Git, GitHub Actions, Linux and testing with pytest, Vitest and Cypress. The Skills page has the details.';
   }
   if (/co-?op|looking|available|hire|job|intern/.test(q)) {
-    return `Salman is looking for a 4-month co-op placement in Winter 2027, remote or in Ottawa. ${CONTACT}`;
+    return `Sal is looking for a 4-month co-op placement in Winter 2027, remote or in Ottawa. ${CONTACT}`;
   }
   return `I can't answer that right now. ${CONTACT}`;
 }

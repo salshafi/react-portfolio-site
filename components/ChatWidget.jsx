@@ -8,7 +8,7 @@ import { REASONS, localAnswer } from '../src/chatFallback';
 const ENDPOINT = '/.netlify/functions/chat';
 
 const starters = [
-  'What projects has Salman built?',
+  'What projects has Sal built?',
   'What is he looking for?',
   'What are his main skills?',
 ];
@@ -16,7 +16,7 @@ const starters = [
 const greeting = {
   role: 'assistant',
   content:
-    "Hi! I'm an AI assistant for this site. Ask me about Salman's projects, skills or availability.",
+    "Hi! I'm an AI assistant for this site. Ask me about Sal's projects, skills or availability.",
 };
 
 export default function ChatWidget() {
@@ -79,7 +79,7 @@ export default function ChatWidget() {
         <section className="chat-panel" aria-label="Chat with the portfolio assistant">
           <header className="chat-head">
             <div>
-              <strong>Ask about Salman</strong>
+              <strong>Ask about Sal</strong>
               <span className="chat-sub">AI assistant · may make mistakes</span>
             </div>
             <button type="button" className="chat-close" aria-label="Close chat" onClick={() => setOpen(false)}>

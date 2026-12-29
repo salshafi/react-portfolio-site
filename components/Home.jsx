@@ -28,13 +28,13 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <img className="hero-photo" src="/profile-photo.jpg" alt="Salman Shafi" />
+        <img className="hero-photo" src="/profile-photo.jpg" alt="Sal Shafi" />
         <div className="hero-text">
           <span className="pill">
             <span className="dot" /> Seeking a Winter 2027 co-op · Remote or Ottawa, ON
           </span>
           <h2 className="hero-title">
-            Hi, I'm <span className="grad">Salman Shafi</span>
+            Hi, I'm <span className="grad">Sal Shafi</span>
           </h2>
           <p className="hero-role">Software Engineering Technology (AI) student at Centennial College</p>
           <p className="hero-lead">
