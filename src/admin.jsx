@@ -1,12 +1,13 @@
 // admin.jsx
 // Admin dashboard (admin role only): manage projects, moderate feedback,
-// see who signed up. The server checks the role on every request too; this
+// save resumes for the chat, see who signed up. The server checks the role on every request too; this
 // page only hides what you are not allowed to use.
 
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from './auth/useAuth';
 import { FIELDS, projects as builtIn } from './projectsData';
+import AdminResumes from './adminResumes';
 
 const blank = {
   id: '', title: '', summary: '', tech: '', repo: '', live: '', image: '', note: '',
@@ -221,6 +222,8 @@ export default function Admin() {
           ))}
         </div>
       </section>
+
+      <AdminResumes authRequest={authRequest} />
 
       <section className="section">
         <h3 className="section-title">Accounts ({users.length})</h3>

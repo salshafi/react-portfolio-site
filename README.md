@@ -23,7 +23,7 @@ A multi-page personal portfolio built with React. It started as a COMP229 (Cente
 | User (self sign-up) | Leave feedback; delete their own feedback |
 | Admin (site owner) | Add, edit and delete projects; approve or delete any feedback; list accounts |
 
-The server checks the role on every request (401 = not signed in, 403 = not allowed). Passwords are hashed with bcrypt, sessions are JWTs that expire after one day, and project links must be https.
+The server checks the role on every request (401 = not signed in, 403 = not allowed). Passwords are hashed with bcrypt, sessions are JWTs that expire after one day (two hours for admins), five wrong passwords lock an account for 15 minutes, and project links must be https.
 
 ## Architecture
 
@@ -66,7 +66,7 @@ node scripts/seed-admin.mjs you@example.com "a long private password" "Your Name
 ## Tests
 
 ```bash
-npm test      # API roles/validation and chat fallback (14 tests)
+npm test      # API roles/validation, sign-in lockout and chat fallback
 npm run lint
 npm run build
 ```

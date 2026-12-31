@@ -673,3 +673,11 @@
   .chat-fab { padding: 9px 16px; font-size: 14px; opacity: 0.94; }
   .chat-panel { height: min(480px, calc(100vh - 150px)); }
 }
+
+/* ---------- admin: resumes ---------- */
+.resume-preview-box { margin-top: 12px; }
+.resume-preview {
+  margin: 8px 0 0; padding: 12px; max-height: 320px; overflow: auto;
+  white-space: pre-wrap; word-wrap: break-word; font: inherit; font-size: 14px; line-height: 1.5;
+  border: 1px solid var(--border, rgba(255,255,255,0.15)); border-radius: 8px;
+}

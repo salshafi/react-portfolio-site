@@ -8,7 +8,6 @@ ABOUT SAL SHAFI
 - Student in the Software Engineering Technology (AI) Ontario College Advanced Diploma at Centennial College (online), co-op stream.
 - Looking for a 4-month Winter 2027 co-op placement, January to April 2027 (flexible start date). Remote or in-person in Ottawa.
 - Interests: backend and full-stack development, with a growing interest in AI.
-- Work experience: part-time security guard, April 2020 to present (security work since 2018); online math tutor, 2023 to 2025. Sal has no paid software-development job yet; his projects show his software skills.
 
 PROJECTS
 - Job Application Tracker API: a FastAPI backend that tracks job applications in a relational SQL database. Uses SQLAlchemy and Pydantic validation, has an automated pytest suite, and runs continuous integration with GitHub Actions. Tech: Python, FastAPI, SQLAlchemy, SQLite, pytest. Code: https://github.com/salshafi/job-tracker-api
