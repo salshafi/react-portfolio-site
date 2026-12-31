@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { REASONS, localAnswer } from '../src/chatFallback';
+import ChatText from './ChatText';
 
 const ENDPOINT = '/.netlify/functions/chat';
 
@@ -89,9 +90,9 @@ export default function ChatWidget() {
 
           <div className="chat-body" role="log" aria-live="polite">
             {messages.map((m, i) => (
-              <p key={i} className={`bubble ${m.role}${m.error ? ' error' : ''}`}>
-                {m.content}
-              </p>
+              <div key={i} className={`bubble ${m.role}${m.error ? ' error' : ''}`}>
+                {m.role === 'assistant' ? <ChatText text={m.content} /> : m.content}
+              </div>
             ))}
             {busy && <p className="bubble assistant typing">Thinking…</p>}
             {messages.length === 1 && (

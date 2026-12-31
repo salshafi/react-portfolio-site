@@ -50,8 +50,9 @@ export default function Project() {
               {p.title}
               {p.status === 'in-progress' && <span className="badge">In progress</span>}
             </h4>
+            {p.note && /^team project/i.test(p.note) && <p className="role-line">{p.note}</p>}
             <p>{p.summary}</p>
-            {p.note && <p className="muted small">{p.note}</p>}
+            {p.note && !/^team project/i.test(p.note) && <p className="muted small">{p.note}</p>}
             <ul className="chips">
               {(p.tech || []).map((t) => <li key={t}>{t}</li>)}
             </ul>
