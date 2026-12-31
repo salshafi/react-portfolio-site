@@ -59,6 +59,8 @@ export function errorCode(err) {
 export function createApi({ store, secret, prefix = '/.netlify/functions/api', fetchImpl = fetch }) {
   if (!secret || secret.length < 32) throw new Error('JWT_SECRET must be at least 32 characters');
 
+  const feedbackLimited = makeLimiter(5, 60 * 60_000); // per signed-in user
+
   async function body(req) {
     const text = await req.text();
     if (text.length > MAX_BODY) throw Object.assign(new Error('Request too large'), { status: 413 });
@@ -191,6 +193,9 @@ export function createApi({ store, secret, prefix = '/.netlify/functions/api', f
       if (path === '/feedback' && method === 'POST') {
         const denied = need(auth);
         if (denied) return denied;
+        if (feedbackLimited(`feedback:${auth.sub}`)) {
+          return json({ error: 'Too many messages. Please try again later.' }, 429);
+        }
         const message = cleanText((await body(req)).message, 500);
         if (message.length < 5) return json({ error: 'Write at least a few words.' }, 400);
         const row = await store.feedback.create({
