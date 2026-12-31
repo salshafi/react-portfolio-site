@@ -19,7 +19,8 @@ export async function checkPassword(plain, hash) {
 export function signToken(user, secret) {
   return jwt.sign({ sub: user.id, role: user.role, name: user.name }, secret, {
     algorithm: 'HS256',
-    expiresIn: '1d',
+    // Admin sessions are short on purpose: a stolen admin token is worth more.
+    expiresIn: user.role === 'admin' ? '2h' : '1d',
   });
 }
 
@@ -109,5 +110,23 @@ export function makeLimiter(max, windowMs) {
     hits.set(key, recent);
     if (hits.size > 2000) hits.clear(); // never grow without bound
     return recent.length > max;
+  };
+}
+
+// ---------- lock after repeated failures (best effort, in memory) ----------
+// Counts failed sign-ins per key (the email address). After `max` failures
+// inside the window the key is locked until the oldest failure ages out.
+export function makeLockout(max, windowMs) {
+  const fails = new Map();
+  const recent = (key, now) => (fails.get(key) || []).filter((t) => now - t < windowMs);
+  return {
+    isLocked: (key, now = Date.now()) => recent(key, now).length >= max,
+    recordFailure(key, now = Date.now()) {
+      const list = recent(key, now);
+      list.push(now);
+      fails.set(key, list);
+      if (fails.size > 2000) fails.clear();
+    },
+    clear: (key) => fails.delete(key),
   };
 }

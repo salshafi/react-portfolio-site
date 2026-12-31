@@ -4,7 +4,7 @@
 
 import { useCallback, useMemo, useState } from 'react';
 import { request } from '../api';
-import { AuthContext } from './authContext';
+import { AuthContext } from './context';
 
 const KEY = 'portfolio-auth';
 

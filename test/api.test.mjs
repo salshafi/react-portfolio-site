@@ -181,3 +181,22 @@ test('feedback is rate limited per signed-in user', async () => {
   }
   assert.equal((await call('POST', '/feedback', { token: t, body: { message: 'One too many' } })).status, 429);
 });
+
+test('five wrong passwords lock that email, even from different addresses', async () => {
+  const { call } = await setup();
+  for (let i = 0; i < 5; i++) {
+    assert.equal((await call('POST', '/auth/signin', { body: { email: 'admin@site.test', password: `wrong-${i}` } })).status, 401);
+  }
+  // correct password is refused while locked (each call uses a new fake IP)
+  assert.equal((await call('POST', '/auth/signin', { body: { email: 'admin@site.test', password: 'admin-password-123' } })).status, 429);
+});
+
+test('admin tokens expire in 2 hours, user tokens in 1 day', async () => {
+  const { call } = await setup();
+  const jwt = (await import('jsonwebtoken')).default;
+  const admin = (await call('POST', '/auth/signin', { body: { email: 'admin@site.test', password: 'admin-password-123' } })).data.token;
+  const user = (await call('POST', '/auth/signup', { body: { name: 'U', email: 'u@x.co', password: 'long-enough-pass' } })).data.token;
+  const life = (t) => { const p = jwt.decode(t); return p.exp - p.iat; };
+  assert.equal(life(admin), 2 * 3600);
+  assert.equal(life(user), 24 * 3600);
+});

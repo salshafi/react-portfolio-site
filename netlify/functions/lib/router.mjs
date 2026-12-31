@@ -10,8 +10,9 @@
 // 401 = who are you?   403 = I know who you are, but you may not do this.
 
 import { systems } from '../../../src/systemsData.js';
+import { MAX_RESUME_CHARS, MAX_RESUMES, redactResume } from './resumeText.mjs';
 import {
-  checkPassword, cleanText, hashPassword, isEmail, makeLimiter,
+  checkPassword, cleanText, hashPassword, isEmail, makeLimiter, makeLockout,
   readToken, signToken, validateProject,
 } from './security.mjs';
 
@@ -60,6 +61,7 @@ export function createApi({ store, secret, prefix = '/.netlify/functions/api', f
   if (!secret || secret.length < 32) throw new Error('JWT_SECRET must be at least 32 characters');
 
   const feedbackLimited = makeLimiter(5, 60 * 60_000); // per signed-in user
+  const lockout = makeLockout(5, 15 * 60_000); // failed sign-ins per email
 
   async function body(req) {
     const text = await req.text();
@@ -124,9 +126,17 @@ export function createApi({ store, secret, prefix = '/.netlify/functions/api', f
         if (authLimited(`signin:${ip}`)) return json({ error: 'Too many attempts. Try again later.' }, 429);
         const b = await body(req);
         const email = cleanText(b.email, 254).toLowerCase();
+        // Guessing one account from many addresses still stops after 5 misses.
+        if (lockout.isLocked(email)) {
+          return json({ error: 'Too many failed attempts. Try again in 15 minutes.' }, 429);
+        }
         const user = await store.users.findByEmail(email);
         const ok = await checkPassword(typeof b.password === 'string' ? b.password : '', user?.passwordHash);
-        if (!user || !ok) return json({ error: 'Email and password do not match.' }, 401);
+        if (!user || !ok) {
+          lockout.recordFailure(email);
+          return json({ error: 'Email and password do not match.' }, 401);
+        }
+        lockout.clear(email);
         return json({
           token: signToken({ id: user._id, role: user.role, name: user.name }, secret),
           user: publicUser(user),
@@ -222,6 +232,47 @@ export function createApi({ store, secret, prefix = '/.netlify/functions/api', f
         if (row.userId !== auth.sub && auth.role !== 'admin') return json({ error: 'Not allowed.' }, 403);
         await store.feedback.remove(fm[1]);
         return json({ message: 'Deleted' });
+      }
+
+      // ---------- resumes (admin only; the chat reads them from the database) ----------
+      if (path === '/resumes' && method === 'GET') {
+        const denied = need(auth, 'admin');
+        if (denied) return denied;
+        return json(await store.resumes.list());
+      }
+
+      // Shows what would be saved without saving anything
+      if (path === '/resumes/preview' && method === 'POST') {
+        const denied = need(auth, 'admin');
+        if (denied) return denied;
+        const b = await body(req);
+        const { text, removed } = redactResume(typeof b.text === 'string' ? b.text : '');
+        return json({ text, removed, length: text.length });
+      }
+
+      if (path === '/resumes' && method === 'POST') {
+        const denied = need(auth, 'admin');
+        if (denied) return denied;
+        const b = await body(req);
+        // Always redact on the server, whatever the browser sent
+        const { text, removed } = redactResume(typeof b.text === 'string' ? b.text : '');
+        if (text.length < 50) return json({ error: 'Paste more of your resume (at least a few lines).' }, 400);
+        if (typeof b.text === 'string' && b.text.length > MAX_RESUME_CHARS * 2) {
+          return json({ error: `That is too long. Keep each resume under ${MAX_RESUME_CHARS} characters.` }, 400);
+        }
+        if ((await store.resumes.list()).length >= MAX_RESUMES) {
+          return json({ error: `You already have ${MAX_RESUMES} saved resumes. Delete an old one first.` }, 409);
+        }
+        const label = cleanText(b.label, 80) || `Resume ${new Date().toISOString().slice(0, 10)}`;
+        const row = await store.resumes.create({ label, text });
+        return json({ ...row, removed }, 201);
+      }
+
+      const rm = path.match(/^\/resumes\/([A-Za-z0-9]{1,40})$/);
+      if (rm && method === 'DELETE') {
+        const denied = need(auth, 'admin');
+        if (denied) return denied;
+        return (await store.resumes.remove(rm[1])) ? json({ message: 'Deleted' }) : json({ error: 'Not found' }, 404);
       }
 
       // ---------- users (admin overview) ----------

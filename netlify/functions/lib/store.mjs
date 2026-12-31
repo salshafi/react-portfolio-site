@@ -107,6 +107,22 @@ export function mongoStore() {
         return (await ready()).collection('projects').countDocuments();
       },
     },
+    resumes: {
+      async list() {
+        const rows = await (await ready()).collection('resumes').find({}).sort({ createdAt: -1 }).limit(50).toArray();
+        return rows.map(out);
+      },
+      async create(doc) {
+        const createdAt = new Date();
+        const res = await (await ready()).collection('resumes').insertOne({ ...doc, createdAt });
+        return { ...doc, createdAt, _id: String(res.insertedId) };
+      },
+      async remove(id) {
+        const _id = oid(id);
+        if (!_id) return false;
+        return (await (await ready()).collection('resumes').deleteOne({ _id })).deletedCount > 0;
+      },
+    },
     feedback: {
       async list({ approvedOnly }) {
         const q = approvedOnly ? { approved: true } : {};
@@ -144,6 +160,7 @@ export function memoryStore() {
   const users = [];
   const projects = [];
   const feedback = [];
+  const resumes = [];
   const strip = (u) => {
     const { passwordHash, ...rest } = u;
     return rest;
@@ -180,6 +197,15 @@ export function memoryStore() {
         projects.splice(i, 1); return true;
       },
       async count() { return projects.length; },
+    },
+    resumes: {
+      async list() { return [...resumes].reverse(); },
+      async create(d) { const row = { ...d, _id: nextId(), createdAt: new Date() }; resumes.push(row); return row; },
+      async remove(id) {
+        const i = resumes.findIndex((r) => r._id === id);
+        if (i < 0) return false;
+        resumes.splice(i, 1); return true;
+      },
     },
     feedback: {
       async list({ approvedOnly }) { return feedback.filter((f) => !approvedOnly || f.approved); },
