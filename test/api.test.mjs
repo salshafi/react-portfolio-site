@@ -172,3 +172,12 @@ test('ping only checks listed apps and reports online/offline', async () => {
   assert.equal(res.status, 400);
   assert.equal(calls.length, before, 'an unlisted URL must never be fetched');
 });
+
+test('feedback is rate limited per signed-in user', async () => {
+  const { call } = await setup();
+  const t = (await call('POST', '/auth/signup', { body: { name: 'Spam', email: 'spam@x.co', password: 'long-enough-pass' } })).data.token;
+  for (let i = 0; i < 5; i++) {
+    assert.equal((await call('POST', '/feedback', { token: t, body: { message: `Message number ${i}` } })).status, 201);
+  }
+  assert.equal((await call('POST', '/feedback', { token: t, body: { message: 'One too many' } })).status, 429);
+});
