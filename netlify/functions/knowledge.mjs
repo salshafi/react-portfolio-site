@@ -36,7 +36,7 @@ COURSEWORK
 - Prior: Programming 2 (C#/OOP), Unix/Linux Operating Systems, Client-Side Web Development (JavaScript, HTML/CSS), Python Programming.
 
 CONTACT
-- Email: salshafi44@gmail.com
+- Email: not published. Do not give out or guess an email address; direct people to the Contact page form or LinkedIn.
 - LinkedIn: https://www.linkedin.com/in/salmanshafi44
 - GitHub: https://github.com/salshafi
 - Resume (PDF): on the About page of this site.

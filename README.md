@@ -92,4 +92,4 @@ A full-stack MERN app with JWT authentication and admin and user roles: [code](h
 
 ## Contact
 
-salshafi44@gmail.com · [LinkedIn](https://www.linkedin.com/in/salmanshafi44) · [GitHub](https://github.com/salshafi)
+[LinkedIn](https://www.linkedin.com/in/salmanshafi44) · [GitHub](https://github.com/salshafi)

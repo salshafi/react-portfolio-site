@@ -5,7 +5,7 @@
 
 import { projects } from './projectsData.js';
 
-const CONTACT = 'You can also email salshafi44@gmail.com or use the Contact page.';
+const CONTACT = 'You can reach Sal through the Contact page or on LinkedIn.';
 
 export const REASONS = {
   not_configured: 'The AI service is not switched on for this site yet.',
