@@ -14,8 +14,8 @@ test('answers about availability and skills without the AI service', () => {
   assert.match(localAnswer('what languages does he use'), /Python/);
 });
 
-test('unknown questions point to email instead of guessing', () => {
-  assert.match(localAnswer('what is the weather'), /salshafi44@gmail\.com/);
+test('unknown questions point to the Contact page instead of guessing', () => {
+  assert.match(localAnswer('what is the weather'), /Contact page/);
 });
 
 test('every built-in project has valid https links and a field', () => {

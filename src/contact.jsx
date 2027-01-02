@@ -71,17 +71,13 @@ export default function Contact() {
     <>
       <h2 className="page-title">Contact</h2>
       <p className="page-lead">
-        I'm looking for a Winter 2027 co-op. Send a message or reach me directly.
+        Available for a 4-month co-op, January–April 2027. Send a message below or reach me on LinkedIn.
       </p>
 
       <div className="contact-grid">
         <aside className="card contact-info">
           <h4>Reach me directly</h4>
           <ul className="contact-list">
-            <li>
-              <span>Email</span>
-              <a href="mailto:salshafi44@gmail.com">salshafi44@gmail.com</a>
-            </li>
             <li>
               <span>LinkedIn</span>
               <a href="https://www.linkedin.com/in/salmanshafi44" target="_blank" rel="noopener noreferrer">
@@ -109,7 +105,7 @@ export default function Contact() {
           )}
           {status === 'error' && (
             <p className="form-error-box" role="alert">
-              Sorry, the message could not be sent. Please email me at salshafi44@gmail.com instead.
+              Sorry, the message could not be sent. Please message me on LinkedIn instead.
             </p>
           )}
 
